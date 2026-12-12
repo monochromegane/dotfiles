@@ -1,12 +1,12 @@
 [include]
     path = ~/.config/git/config.local
 [diff]
-    external = git_diff_wrapper
+    tool = vimdiff
+[difftool]
+    prompt = false
 [core]
     editor = git_editor_wrapper
     excludesfile = ~/.config/git/ignore
-[pager]
-    diff =
 [color]
     ui = auto
 [alias]
@@ -15,9 +15,9 @@
     b   = branch
     c   = commit
     co  = checkout
-    df  = diff
-    dfc = diff --cached
-    dfs = diff --staged
+    df  = difftool
+    dfc = difftool --cached
+    dfs = difftool --staged
     f   = fetch --prune
     s   = status
     l   = !tig
