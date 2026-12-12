@@ -81,4 +81,6 @@ autoload -Uz _tmuxpopup
 autoload -Uz _tmuxpopup-claude
 
 # Load local configuration if it exists
-[[ -f ~/.config/zsh/.zshrc.local ]] && source ~/.config/zsh/.zshrc.local
+if [[ -f ~/.config/zsh/.zshrc.local ]]; then
+  source ~/.config/zsh/.zshrc.local
+fi
