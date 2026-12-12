@@ -1,8 +1,37 @@
 {
+  "env": {
+    "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
-    "defaultMode": "plan",
     "allow": [
-      "Bash(gitro:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git blame:*)",
+      "Bash(git shortlog:*)",
+      "Bash(git describe:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git rev-list:*)",
+      "Bash(git merge-base:*)",
+      "Bash(git name-rev:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git ls-tree:*)",
+      "Bash(git cat-file:*)",
+      "Bash(git for-each-ref:*)",
+      "Bash(git reflog show:*)",
+      "Bash(git branch --list:*)",
+      "Bash(git branch --show-current)",
+      "Bash(git stash list:*)",
+      "Bash(git stash show:*)",
+      "Bash(git tag --list:*)",
+      "Bash(git config --get:*)",
+      "Bash(git config --list:*)",
       "Bash(go test:*)",
       "Bash(go vet:*)",
       "Bash(go run:*)",
@@ -20,77 +49,26 @@
       "Bash(find:*)",
       "Bash(grep:*)"
     ],
+    "ask": [
+      "Bash(git push:*)"
+    ],
     "deny": [
       "Bash(rm -rf:*)",
       "Bash(sudo:*)",
-      "Bash(git push:*)",
       "Read(.env)",
       "Read(./.env.*)",
       "Read(./secrets/**)"
-    ]
-  },
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "go run ~/.config/claude/statusline.go"
-  },
-  "theme": "dark",
-  "env": {
-    "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": 1,
-    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": 1,
-    "GIT_EXTERNAL_DIFF": ""
-  },
-  "enabledPlugins": {
-    "gopls-lsp@claude-plugins-official": true,
-    "code-simplifier@claude-plugins-official": true
+    ],
+    "defaultMode": "auto"
   },
   "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          { "type": "command", "command": "beacon clean && beacon emit" }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          { "type": "command", "command": "beacon emit" }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          { "type": "command", "command": "beacon emit" }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          { "type": "command", "command": "beacon emit" }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
         "hooks": [
-          { "type": "command", "command": "beacon emit" },
           {
             "type": "command",
             "command": "$HOME/.config/claude/hooks/inject-date.sh"
           }
-        ]
-      }
-    ],
-    "Notification": [
-      {
-        "hooks": [
-          { "type": "command", "command": "beacon emit" }
         ]
       }
     ],
@@ -105,5 +83,27 @@
         ]
       }
     ]
-  }
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "go run ~/.config/claude/statusline.go"
+  },
+  "enabledPlugins": {
+    "gopls-lsp@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "pstack@cursor-plugins": true
+  },
+  "extraKnownMarketplaces": {
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {}
+  },
+  "tui": "fullscreen",
+  "theme": "dark"
 }

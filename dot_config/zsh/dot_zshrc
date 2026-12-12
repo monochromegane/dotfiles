@@ -79,8 +79,8 @@ autoload -Uz _fzf-select-history
 autoload -Uz _fzf-ghq
 autoload -Uz _tmuxpopup
 autoload -Uz _tmuxpopup-claude
-autoload -Uz _beacon-select
-autoload -Uz _beacon-popup-attach
 
 # Load local configuration if it exists
-[[ -f ~/.config/zsh/.zshrc.local ]] && source ~/.config/zsh/.zshrc.local
+if [[ -f ~/.config/zsh/.zshrc.local ]]; then
+  source ~/.config/zsh/.zshrc.local
+fi
