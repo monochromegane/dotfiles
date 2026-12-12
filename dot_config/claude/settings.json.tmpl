@@ -1,0 +1,23 @@
+{{- $settings := includeTemplate "claude-settings.json" . | fromJson -}}
+{{- $localPath := joinPath .chezmoi.homeDir ".config/claude/settings.local.json" -}}
+{{- if stat $localPath -}}
+{{-   $local := include $localPath | fromJson -}}
+{{-   range $key, $value := $local -}}
+{{-     $base := get $settings $key -}}
+{{-     if and (kindIs "map" $value) (kindIs "map" $base) -}}
+{{-       range $k, $v := $value -}}
+{{-         $b := get $base $k -}}
+{{-         if and (kindIs "slice" $v) (kindIs "slice" $b) -}}
+{{-           $_ := set $base $k (concat $b $v) -}}
+{{-         else -}}
+{{-           $_ := set $base $k $v -}}
+{{-         end -}}
+{{-       end -}}
+{{-     else if and (kindIs "slice" $value) (kindIs "slice" $base) -}}
+{{-       $_ := set $settings $key (concat $base $value) -}}
+{{-     else -}}
+{{-       $_ := set $settings $key $value -}}
+{{-     end -}}
+{{-   end -}}
+{{- end -}}
+{{ toPrettyJson $settings }}
