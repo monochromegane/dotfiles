@@ -3,6 +3,7 @@ tap "monochromegane/tap"
 tap "manaflow-ai/cmux"
 
 brew "fzf"
+brew "gh"
 brew "ghq"
 brew "git"
 brew "jq"
