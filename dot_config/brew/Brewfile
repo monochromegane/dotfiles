@@ -1,6 +1,7 @@
 tap "k1LoW/tap"
 tap "monochromegane/tap"
 
+brew "curl"
 brew "fzf"
 brew "gh"
 brew "ghq"

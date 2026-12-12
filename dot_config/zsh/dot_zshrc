@@ -20,6 +20,9 @@ setopt hist_ignore_space
 
 export PATH=$HOME/.local/bin:$PATH
 
+# Prefer Homebrew curl (OpenSSL + Homebrew ca-certificates) over macOS curl
+export PATH=/opt/homebrew/opt/curl/bin:$PATH
+
 # Golang
 export GOPATH="$HOME"
 export PATH="$GOPATH/bin:$PATH"

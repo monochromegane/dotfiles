@@ -90,7 +90,7 @@
   },
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true,
-    "code-simplifier@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": false,
     "pstack@cursor-plugins": true
   },
   "extraKnownMarketplaces": {
